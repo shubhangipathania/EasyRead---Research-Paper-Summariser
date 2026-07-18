@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EasyRead — Research Paper Summarizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <div>
+        <div class="brand-name">EasyRead</div>
+        <div class="brand-tag">paper reading, condensed</div>
+      </div>
+    </div>
+
+    <label class="upload-drop" id="uploadDrop" for="fileInput">
+      <input type="file" id="fileInput" accept="application/pdf" />
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 3v12m0-12 4 4m-4-4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="upload-drop-text">Drop a PDF or click to upload</span>
+      <span class="upload-drop-sub">100% offline — no API key needed</span>
+    </label>
+
+    <div class="library">
+      <div class="library-heading">Library</div>
+      <div id="paperList" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="empty-hint">Papers you summarize will appear here for this session.</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="reader">
+    <div id="emptyState" class="empty-state">
+      <div class="empty-state-mark">§</div>
+      <h1>Read the paper, skip the slog.</h1>
+      <p>Upload a research PDF and get a structured, plain-language summary —
+        overview, method, results, limitations — with key terms pulled into
+        the margin, the way you'd annotate it yourself. Runs fully offline:
+        no API key, no server, nothing leaves your browser.</p>
+    </div>
+
+    <article id="paperView" class="paper-view hidden">
+      <header class="paper-header">
+        <div class="paper-header-top">
+          <h1 id="paperTitle">—</h1>
+          <div class="paper-actions">
+            <button id="downloadBtn" class="btn-ghost">Download</button>
+            <button id="deleteBtn" class="btn-ghost btn-danger">Delete</button>
+          </div>
+        </div>
+        <div class="paper-meta">
+          <span id="metaReading">—</span><span class="meta-dot">·</span><span id="metaDifficulty">—</span><span class="meta-dot">·</span><span id="metaPages">—</span>
+        </div>
+      </header>
+
+      <div class="paper-body">
+        <div class="paper-main">
+          <section class="summary-section"><h2>Overview</h2><p id="secOverview" class="prose"></p></section>
+          <section class="summary-section"><h2>Key contributions</h2><div id="secContributions" class="prose bullets"></div></section>
+          <section class="summary-section"><h2>Methodology</h2><p id="secMethodology" class="prose"></p></section>
+          <section class="summary-section"><h2>Results</h2><p id="secResults" class="prose"></p></section>
+          <section class="summary-section"><h2>Limitations</h2><p id="secLimitations" class="prose"></p></section>
+          <section class="summary-section"><h2>Conclusion</h2><p id="secConclusion" class="prose"></p></section>
+        </div>
+        <aside class="margin-notes">
+          <div class="margin-notes-label">Key terms</div>
+          <div id="keywordList" class="keyword-list"></div>
+        </aside>
+      </div>
+    </article>
+
+    <div id="processingState" class="processing-state hidden">
+      <div class="processing-spinner"></div>
+      <p id="processingLabel">Reading your paper…</p>
+      <div class="sub" id="processingSub"></div>
+    </div>
+
+    <div id="errorState" class="error-state hidden">
+      <h2>Couldn't summarize this one</h2>
+      <p id="errorMessage"></p>
+    </div>
+  </main>
+</div>
+
+<script src="nlp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
